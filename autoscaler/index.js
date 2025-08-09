@@ -20,7 +20,7 @@ function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-async function scaleUp(currentCount, queueLength) {
+async function scaleUp(currentCount, queueLength) {  //the etnrei func is aysnc so we can await ths sleep inside the for loop   
   if (currentCount >= maxWorkers) return;
 
   const newWorkerId = currentCount + 1;

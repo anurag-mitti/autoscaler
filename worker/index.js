@@ -9,7 +9,7 @@ async function pollQueue() {
   while (true) {
     try {
       console.log("Waiting for jobs...");
-      const res = await redisClient.brpop("jobQueue", 0);
+      const res = await redisClient.brpop("jobQueue", 0);//indefinetly it keeps popping
       console.log("Got a job from queue:", res);
 
       if (!res) continue;
